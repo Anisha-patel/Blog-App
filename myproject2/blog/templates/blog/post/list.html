@@ -1,0 +1,26 @@
+{% extends 'blog/base.html' %}
+{% block title %} My Blog {% endblock %}
+{%block content%}
+    <h1> My blog </h1>
+    {% if tag %}
+        <h2>Posts tagged with "{{ tag.name }}"</h2>
+    {% endif %}
+    {% for post in posts %}
+    <h2>
+        <a href="{{post.get_absolute_url}}">
+            {{post.title}}
+        </a>
+    </h2>
+    <p class="tags">
+        Tags:
+        {% for t in post.tags.all %}
+            <a href="{% url 'blog:post_list_by_tag' t.slug %}">
+                {{ t.name }}
+            </a>
+        {% endfor %}
+    </p>
+    <p>published on {{post.publish}} by {{post.author}}</p>
+    <hr>
+    {% endfor %}
+{% include "pagination.html" with page=posts %}
+{% endblock %}
